@@ -1,0 +1,446 @@
+// @ts-nocheck
+import { useState, FormEvent } from "react"
+
+export default function App() {
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    message: "",
+  });
+  const [sent, setSent] = useState(false);
+
+  function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setSent(true);
+  }
+
+  return (
+    <main
+      dir="rtl"
+      className="min-h-screen bg-[#FAF7F2] text-[#3E3328] selection:bg-[#E8DCCB] selection:text-[#3E3328]"
+    >
+      {/* כפתור צף לשיחת היכרות */}
+      <a
+        href="#contact"
+        className="hidden md:inline-flex fixed bottom-6 left-6 z-50 items-center gap-2 rounded-full bg-[#C08A6C] px-4 py-3 text-sm font-medium text-white shadow-lg backdrop-blur transition hover:bg-[#b47c60]"
+      >
+        <span aria-hidden>📞</span>
+        שיחת היכרות
+      </a>
+
+      {/* Header */}
+      <header className="sticky top-0 z-40 border-b border-[#E6E0D6] bg-white/70 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+          <div className="flex items-center gap-2">
+            <span aria-hidden className="text-lg">
+              ✴︎
+            </span>
+            <p className="text-lg font-semibold tracking-tight">
+              אדם אקשטיין • טיפול רגשי
+            </p>
+          </div>
+          <nav className="hidden items-center gap-6 text-sm md:flex">
+            <a href="#about" className="opacity-90 hover:opacity-100">
+              אודות
+            </a>
+            <a href="#approach" className="opacity-90 hover:opacity-100">
+              איך נראה טיפול
+            </a>
+            <a href="#forwho" className="opacity-90 hover:opacity-100">
+              למי זה מתאים
+            </a>
+            <a href="#act" className="opacity-90 hover:opacity-100">
+              ACT
+            </a>
+            <a href="#constellation" className="opacity-90 hover:opacity-100">
+              קונסטלציה משפחתית
+            </a>
+            <a href="#faq" className="opacity-90 hover:opacity-100">
+              שאלות
+            </a>
+            <a
+              href="#contact"
+              className="rounded-xl bg-[#C08A6C] px-3 py-1.5 font-semibold text-white hover:bg-[#B27D67]"
+            >
+              יצירת קשר
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section
+        className="relative"
+        style={{
+          backgroundImage: 'url("/FCHEROPIC.png")',
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 pb-16 pt-10 md:grid-cols-2 md:pt-16">
+          <div className="backdrop-blur-sm bg-white/70 rounded-3xl p-6 md:p-8">
+            <h1 className="text-balance text-4xl font-bold leading-tight md:text-5xl">
+              טיפול רגשי מבוסס נוכחות
+              <span className="block text-[#7A8B71] mt-2">
+                בקליניקה ביתית בפרדס חנה או אונליין
+              </span>
+            </h1>
+            <p className="mt-5 max-w-prose text-lg text-[#6B6257]">
+              מרחב שקט לעבודה עדינה עם חרדה, תקיעות, משברי חיים וקשרים חשובים.
+              טיפול שמחבר בין שיחה עמוקה, הקשבה לגוף וכלים פרקטיים לחיים.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-2xl bg-[#C08A6C] px-5 py-3 font-semibold text-white hover:bg-[#B27D67]"
+              >
+                שיחת היכרות ללא התחייבות
+                <span aria-hidden>→</span>
+              </a>
+              <a
+                href="#about"
+                className="inline-flex items-center gap-2 rounded-2xl border border-[#E6E0D6] px-5 py-3 font-semibold hover:bg-[#EFE7DD]"
+              >
+                עוד על אדם
+              </a>
+            </div>
+            <div className="mt-6 flex flex-nowrap items-center gap-2 text-[13px] md:text-sm text-[#8A8075] overflow-x-auto">
+              <div className="inline-flex items-center gap-2">
+                <span className="text-[#7A8B71]">●</span> מרחב בטוח ולא שיפוטי
+              </div>
+              <div className="inline-flex items-center gap-2">
+                <span className="text-[#7A8B71]">●</span> שילוב ACT וקונסטלציה
+              </div>
+              <div className="inline-flex items-center gap-2">
+                <span className="text-[#7A8B71]">●</span> אפשרות לטיפול אונליין
+              </div>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="relative overflow-hidden rounded-3xl border border-[#E6E0D6] bg-white p-8 shadow-2xl">
+              <p className="text-lg font-semibold text-[#7A8B71]">הקליניקה</p>
+              <p className="mt-1 text-2xl font-bold">פרדס חנה</p>
+              <p className="mt-1 text-[#6B6257]">
+                מרחב ביתי שקט, מתאים לעבודת עומק רגישה וגם לשיחה ראשונה רגועה.
+              </p>
+              <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
+                <div className="rounded-2xl border border-[#E6E0D6] p-4">
+                  <p className="text-[#8A8075]">זמינות</p>
+                  <p className="font-semibold">בוקר וערב, בתיאום מראש</p>
+                </div>
+                <div className="rounded-2xl border border-[#E6E0D6] p-4">
+                  <p className="text-[#8A8075]">סוג מפגש</p>
+                  <p className="font-semibold">פרונטלי או אונליין בזום</p>
+                </div>
+              </div>
+              <a
+                href="#contact"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#C08A6C] px-5 py-3 font-semibold text-white hover:bg-[#B27D67]"
+              >
+                תיאום שיחת היכרות
+              </a>
+              <p className="mt-3 text-center text-xs text-[#8A8075]">
+                השיחה הראשונה נועדה להיכרות ובדיקת התאמה, ללא התחייבות.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="border-t border-[#E6E0D6] bg-[#EFE7DD] py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+            <div className="md:col-span-2">
+              <h2 className="text-3xl font-bold">נעים להכיר • אדם אקשטיין</h2>
+              <p className="mt-4 text-[#6B6257]">
+                אני אדם, מטפל רגשי בשנה השלישית והאחרונה ללימודי פסיכותרפיה
+                מבוססת נוכחות וחוויה. אני מקבל בקליניקה ביתית בפרדס חנה
+                וגם אונליין בזום.
+              </p>
+              <p className="mt-3 text-[#6B6257]">
+                הבסיס של העבודה שלי מגיע מטיפול מבוסס קבלה ומחויבות ACT
+                ומהכשרה מלאה בקונסטלציה משפחתית באיטליה. לצד זה אני נושא
+                שנים של ניסיון במרחבים של ריטריטים, עבודה קבוצתית וחיבור
+                בין רגש, גוף ותודעה.
+              </p>
+              <p className="mt-3 text-[#6B6257]">
+                אני מכיר מקרוב תקופות שבהן החיים נעצרים לרגע. משברים,
+                מחלה, אובדן כיוון, תחושת מאוחר מדי או לא מספיק. מהמקומות
+                האלה נולדה הבחירה שלי להיות מטפל ולעזור לאנשים לבנות
+                חיים שמרגישים קצת יותר אפשריים, נשימים ונאמנים לעצמם.
+              </p>
+            </div>
+            <aside className="rounded-3xl border border-[#E6E0D6] bg-white p-6">
+              <p className="font-semibold text-[#7A8B71]">קצת פורמלי בכל זאת</p>
+              <ul className="mt-3 list-disc pr-5 space-y-1 text-sm text-[#6B6257]">
+                <li>לימודי פסיכותרפיה מבוססת נוכחות וחוויה שנה שלישית</li>
+                <li>הכשרה מלאה כמטפל קונסטלציה משפחתית באיטליה</li>
+                <li>לימודי ACT טיפול מבוסס קבלה ומחויבות</li>
+                <li>ניסיון בליווי אנשים במרחבי עומק וריטריטים</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* APPROACH */}
+      <section id="approach" className="py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-3xl font-bold">איך נראה טיפול איתי</h2>
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="md:col-span-2 space-y-4 text-[#6B6257]">
+              <p>
+                הטיפול איתי הוא שילוב של שיחה רגועה בגובה העיניים עם כלים
+                מעולם ה ACT והקונסטלציה המשפחתית ותשומת לב עדינה למה שקורה
+                בגוף וברגש ברגע הזה.
+              </p>
+              <p>
+                מתחילים בהיכרות ובמיפוי של מה הביא אותך ומה היית רוצה שישתנה.
+                לא צריך להגיע מסודר, מותר להגיד לא יודע ולא יודעת. משם נתחיל
+                לראות יחד דפוסים שחוזרים על עצמם ולהבין איך הם קשורים לסיפור
+                החיים שלך.
+              </p>
+              <p>
+                המטרה היא לא להיות מטופל מושלם, אלא לבנות חיים שמרגישים
+                קצת יותר אפשריים, ברורים ומכילים. אני לא מגיע ממקום יודע כל,
+                אלא ממקום סקרן שמסכים ללכת איתך ביחד גם למקומות שלא תמיד נוח
+                לגעת בהם.
+              </p>
+            </div>
+            <div className="rounded-3xl border border-[#E6E0D6] bg-white p-6 text-sm text-[#6B6257]">
+              <p className="font-semibold text-[#7A8B71]">במפגש אפשר לצפות</p>
+              <ul className="mt-2 list-disc pr-5 space-y-1">
+                <li>שיחה בגובה העיניים בלי שיפוטיות</li>
+                <li>קצב שמתאים לך, ללא דחיפה למקומות שאינם בשלים</li>
+                <li>שילוב בין עומק רגשי לכלים יומיומיים</li>
+                <li>אפשרות לעבוד גם אונליין וגם בקליניקה</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOR WHO */}
+      <section id="forwho" className="border-t border-[#E6E0D6] bg-[#EFE7DD] py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-3xl font-bold">למי הטיפול מתאים</h2>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              "מבוגרים צעירים ואנשים באמצע החיים שחווים תקיעות בקריירה, בלימודים או בזוגיות",
+              "מי שחווה חרדה, עומס רגשי או מחשבות חוזרות שקשה להרגיע",
+              "אנשים אחרי משבר בריאותי או נפשי שמחפשים לאסוף את החיים מחדש",
+              "הורים שמרגישים עומס, אשמה או בלבול בתוך ההורות",
+              "אמנים ויוצרים שמתקשים ליצור, לשתף או לעמוד מאחורי מה שהם עושים",
+              "מי שמרגיש בדידות, קושי בקשרים או אובדן תחושת שייכות",
+            ].map((t, i) => (
+              <div
+                key={i}
+                className="flex items-start gap-3 rounded-2xl border border-[#E6E0D6] bg-white/60 p-4"
+              >
+                <span className="text-[#7A8B71]" aria-hidden>
+                  ●
+                </span>
+                <p className="text-[#6B6257]">{t}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ACT */}
+      <section id="act" className="py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-3xl font-bold">מה זה ACT</h2>
+          <p className="mt-4 text-[#6B6257]">
+            ACT היא גישה טיפולית שמזמינה אותנו להפסיק להילחם בעצמנו כל הזמן
+            ולהתחיל לבנות חיים שמבוססים על מה שחשוב לנו באמת.
+          </p>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-[#E6E0D6] bg-white/60 p-5 text-sm text-[#6B6257] space-y-2">
+              <p>
+                במקום לנסות למחוק חרדה, מחשבות קשות או כאב רגשי, לומדים לפגוש
+                אותם בדרך אחרת. עם יותר מרחב פחות מאבק והרבה יותר כיוון.
+              </p>
+              <p>
+                בטיפול נתרגל לשים לב למחשבות בלי להילכד בהן, לפגוש רגשות קשיים
+                בלי לטבוע בהם ולזהות מה באמת חשוב לך בחיים האלה.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[#E6E0D6] bg-white/60 p-5 text-sm text-[#6B6257] space-y-2">
+              <p>
+                המפגש עם ACT מרגיש פחות כמו ניסיון לתקן אותך ויותר כמו הזמנה
+                להפוך לחבר של עצמך, בלי לוותר על שינוי. הצעדים בטיפול מכוונים
+                לחיים עצמם, לא רק להבנה בראש.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CONSTELLATION */}
+      <section id="constellation" className="border-t border-[#E6E0D6] bg-[#EFE7DD] py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-3xl font-bold">קונסטלציה משפחתית</h2>
+          <p className="mt-4 text-[#6B6257]">
+            קונסטלציה משפחתית היא דרך עדינה ומדויקת להסתכל על הקשרים
+            העמוקים במשפחה ובמערכות יחסים. לעיתים אנו נושאים בתוכנו נאמנויות
+            וכאבים שלא לגמרי שייכים לנו, דפוסים שעוברים בין דורות.
+          </p>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 text-sm text-[#6B6257]">
+            <div className="rounded-2xl border border-[#E6E0D6] bg-white/60 p-5">
+              <p className="font-semibold">מה אפשר לראות</p>
+              <p className="mt-2">
+                התבוננות במיקום שלך בתוך המערכת המשפחתית, במקומות שבהם
+                לקחת על עצמך יותר מדי ובסיפורים שלא קיבלו מקום.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[#E6E0D6] bg-white/60 p-5">
+              <p className="font-semibold">איך זה משתלב בטיפול</p>
+              <p className="mt-2">
+                בקליניקה ניתן לשלב אלמנטים של קונסטלציה בתוך מפגש פרטני,
+                למשל בעזרת דמיון, עבודה עם כיסאות או סימון במרחב.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-[#E6E0D6] bg-white/60 p-5">
+              <p className="font-semibold">קבוצות בהמשך</p>
+              <p className="mt-2">
+                בהמשך ייפתחו גם קבוצות קונסטלציה למי שירצה לעבוד בתוך מרחב
+                קבוצתי. אפשר לציין עניין כבר עכשיו בשיחת ההיכרות.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-3xl font-bold">שאלות נפוצות</h2>
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {[
+              {
+                q: "כמה זמן נמשך מפגש?",
+                a: "מפגש נמשך בדרך כלל חמישים דקות. לפעמים נחליט יחד על מפגש ארוך יותר כשזה מתאים לתהליך."
+              },
+              {
+                q: "כמה זמן נמשך טיפול?",
+                a: "אין מספר קבוע. יש תהליכים של מספר חודשים סביב נושא מסוים ויש תהליכים ארוכים יותר. נעצור מדי פעם ונבדוק יחד מה נכון עכשיו."
+              },
+              {
+                q: "האם אפשר טיפול אונליין?",
+                a: "כן. ניתן לבחור טיפול אונליין בזום, טיפול בקליניקה בפרדס חנה או שילוב בין השניים."
+              },
+              {
+                q: "מה לגבי ביטול מפגש?",
+                a: "אפשר לבטל מפגש ללא חיוב עד עשרים וארבע שעות מראש. בביטול מאוחר יותר בדרך כלל יש חיוב מלא, כדי לשמור על המסגרת."
+              },
+              {
+                q: "אני לא אדם רוחני. זה עדיין מתאים?",
+                a: "כן. העבודה יכולה לכלול שיחה על גוף ונשימה, אך אינה דורשת שפה או אמונה רוחנית מסוימת. עובדים בגובה העיניים עם מה שמרגיש טבעי לך."
+              },
+              {
+                q: "לא בטוח שטיפול מתאים לי. מה עושים?",
+                a: "אפשר להתחיל בשיחת היכרות קצרה בלי התחייבות. בשיחה אפשר לשאול כל דבר ולהרגיש אם יש חיבור ורצון להמשיך."
+              },
+            ].map((f, i) => (
+              <div key={i} className="rounded-2xl border border-[#E6E0D6] bg-white p-5">
+                <p className="font-semibold">{f.q}</p>
+                <p className="mt-1 text-[#6B6257]">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="border-t border-[#E6E0D6] bg-[#EFE7DD] py-16">
+        <div className="mx-auto max-w-3xl px-4">
+          <div className="rounded-3xl border border-[#E6E0D6] bg-white p-6">
+            <h2 className="text-2xl font-bold">יצירת קשר ותיאום שיחת היכרות</h2>
+            <p className="mt-2 text-sm text-[#6B6257]">
+              אפשר למלא פרטים קצרים בטופס, או לכתוב ישירות בוואטסאפ. אחזור אליך בהקדם
+              לתיאום שיחה קצרה ללא התחייבות.
+            </p>
+            {!sent ? (
+              <form onSubmit={onSubmit} className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+                <label className="flex flex-col gap-2">
+                  <span className="text-sm text-[#6B6257]">שם מלא</span>
+                  <input
+                    required
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    className="rounded-xl border border-[#E6E0D6] bg-white px-3 py-2 outline-none ring-[#C08A6C]/30 focus:ring"
+                  />
+                </label>
+                <label className="flex flex-col gap-2">
+                  <span className="text-sm text-[#6B6257]">טלפון</span>
+                  <input
+                    required
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className="rounded-xl border border-[#E6E0D6] bg-white px-3 py-2 outline-none ring-[#C08A6C]/30 focus:ring"
+                  />
+                </label>
+                <label className="flex flex-col gap-2 md:col-span-2">
+                  <span className="text-sm text-[#6B6257]">אימייל</span>
+                  <input
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className="rounded-xl border border-[#E6E0D6] bg-white px-3 py-2 outline-none ring-[#C08A6C]/30 focus:ring"
+                  />
+                </label>
+                <label className="flex flex-col gap-2 md:col-span-2">
+                  <span className="text-sm text-[#6B6257]">כמה מילים על מה מביא אותך</span>
+                  <textarea
+                    rows={4}
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    className="rounded-xl border border-[#E6E0D6] bg-white px-3 py-2 outline-none ring-[#C08A6C]/30 focus:ring"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  className="md:col-span-2 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#C08A6C] px-5 py-3 font-semibold text-white hover:bg-[#B27D67]"
+                >
+                  שליחה ותיאום שיחה
+                </button>
+                <p className="md:col-span-2 text-xs text-[#8A8075]">
+                  הפרטים נשמרים בחשאיות מלאה. אין התחייבות להמשך טיפול.
+                </p>
+              </form>
+            ) : (
+              <div className="mt-6 rounded-2xl border border-[#C08A6C]/30 bg-[#C08A6C]/10 p-6 text-[#6E7C67]">
+                <p className="font-semibold">הטופס נשלח</p>
+                <p className="mt-1 text-sm">
+                  אחזור אליך בהקדם לתיאום שיחת היכרות קצרה.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* כפתור וואטסאפ צף */}
+      <a
+        href="https://wa.me/972525503379?text=שלום%20אדם,%20ראיתי%20את%20האתר%20שלך%20ואשמח%20לשוחח%20על%20טיפול"
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-[#7A8B71] px-4 py-3 text-sm font-medium text-white shadow-lg backdrop-blur transition hover:bg-[#6a7a63]"
+      >
+        <span aria-hidden="true">💬</span>
+        <span>וואטסאפ</span>
+      </a>
+
+      <footer className="border-t border-[#E6E0D6] py-10">
+        <div className="mx-auto max-w-6xl px-4 text-sm text-[#8A8075]">
+          <p>© {new Date().getFullYear()} Adam Ekstein • כל הזכויות שמורות</p>
+        </div>
+      </footer>
+    </main>
+  );
+}
